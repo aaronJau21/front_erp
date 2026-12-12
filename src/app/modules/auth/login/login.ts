@@ -3,7 +3,7 @@ import { AppInput } from '../../../shared/directives/input/input';
 import { AppLabel } from '../../../shared/directives/label/label';
 import { AppButton } from '../../../shared/directives/button/button';
 import { AuthServices } from '../services/authservices';
-import { ILoginRequest } from './interfaces';
+import { ILoginRequest } from '../interfaces';
 import { email, form, minLength, required, FormField } from '@angular/forms/signals';
 import { finalize } from 'rxjs';
 import { toast } from 'ngx-sonner';

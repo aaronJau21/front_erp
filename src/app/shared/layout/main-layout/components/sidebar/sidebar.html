@@ -1,0 +1,65 @@
+<aside
+  id="sidebar"
+  [attr.data-collapsed]="collapsed()"
+  class="group/sidebar flex w-16 shrink-0 flex-col border-r border-zinc-800/80 bg-zinc-900/50 transition-[width] duration-200 md:w-64 md:data-[collapsed=true]:w-16"
+>
+  <!-- Marca -->
+  <div class="flex h-14 items-center gap-3 border-b border-zinc-800/80 px-3.5">
+    <div
+      class="grid size-9 shrink-0 place-items-center rounded-lg bg-linear-to-br from-indigo-500 to-violet-600 text-sm font-bold text-white shadow-lg shadow-indigo-500/20"
+      aria-hidden="true"
+    >
+      E
+    </div>
+    <div class="min-w-0 max-md:sr-only group-data-[collapsed=true]/sidebar:sr-only">
+      <p class="truncate text-sm font-semibold tracking-tight">ERP</p>
+      <p class="truncate text-xs text-zinc-400">Mi Empresa S.A.C.</p>
+    </div>
+  </div>
+
+  <!-- Módulos -->
+  <nav aria-label="Módulos" class="flex-1 space-y-6 overflow-y-auto overflow-x-hidden px-3 py-5">
+    @for (section of sections; track section.title) {
+      <div>
+        <p
+          class="mb-2 px-3 text-[11px] font-semibold uppercase tracking-wider text-zinc-400 max-md:hidden group-data-[collapsed=true]/sidebar:hidden"
+        >
+          {{ section.title }}
+        </p>
+        <ul class="space-y-1">
+          @for (item of section.items; track item.path) {
+            <li>
+              <a
+                appNavLink
+                [routerLink]="item.path"
+                [routerLinkActiveOptions]="{ exact: !!item.exact }"
+                [attr.title]="collapsed() ? item.label : null"
+              >
+                <app-icon
+                  [name]="item.icon"
+                  class="text-zinc-500 transition-colors group-hover/link:text-zinc-300 group-aria-[current=page]/link:text-indigo-400"
+                />
+                <span class="truncate max-md:sr-only group-data-[collapsed=true]/sidebar:sr-only">
+                  {{ item.label }}
+                </span>
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  </nav>
+
+  <!-- Pie del sidebar -->
+  <div class="border-t border-zinc-800/80 p-3">
+    <a appNavLink routerLink="/configuracion" [attr.title]="collapsed() ? 'Configuración' : null">
+      <app-icon
+        name="settings"
+        class="text-zinc-500 group-aria-[current=page]/link:text-indigo-400"
+      />
+      <span class="truncate max-md:sr-only group-data-[collapsed=true]/sidebar:sr-only">
+        Configuración
+      </span>
+    </a>
+  </div>
+</aside>
