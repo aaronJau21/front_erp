@@ -1,3 +1,28 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Commands
+
+Package manager is **pnpm** (set in `package.json` and `angular.json`).
+
+- `pnpm start` — dev server at http://localhost:4200
+- `pnpm build` — production build to `dist/`
+- `pnpm test` — unit tests (Vitest via `@angular/build:unit-test`, jsdom)
+- `pnpm ng test --no-watch` — single run (CI)
+- `pnpm ng test --include src/app/app.spec.ts` — run one spec file
+- `pnpm exec prettier --write .` — format (100 cols, single quotes, Angular parser for `.html`)
+
+No linter and no e2e runner are configured.
+
+## Architecture
+
+Fresh Angular 22 scaffold for an ERP front end; no features exist yet.
+
+- Bootstrapped standalone: `src/main.ts` → `App` with `src/app/app.config.ts` providers. Routes live in `src/app/app.routes.ts` (currently empty); add feature routes there with `loadComponent`/`loadChildren`.
+- Styling is Tailwind CSS v4 via PostCSS (`.postcssrc.json`, `@import 'tailwindcss'` in `src/styles.css`). There is no `tailwind.config.js`; configure via CSS (`@theme`).
+- `.mcp.json` registers the Angular CLI MCP server (`ng mcp`).
+
 You are an expert in TypeScript, Angular, and scalable web application development. You write functional, maintainable, performant, and accessible code following Angular and TypeScript best practices.
 
 ## TypeScript Best Practices
