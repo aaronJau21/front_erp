@@ -26,6 +26,10 @@ export const routes: Routes = [
         path: '',
         loadComponent: () => import('./modules/home/home'),
       },
+      {
+        path: 'administracion',
+        loadChildren: () => import('./modules/admin/admin.route'),
+      },
     ],
   },
   { path: '**', redirectTo: '' },

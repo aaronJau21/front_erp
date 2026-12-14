@@ -28,6 +28,21 @@ const ICONS = {
     'M15.5 14a.75.75 0 1 0 1.5 0a.75.75 0 1 0-1.5 0',
   ],
   hr: ['M4 8h16v11H4z', 'M9 8V5h6v3', 'M4 13h16'],
+  // credencial: tarjeta con persona y líneas de texto
+  roles: [
+    'M3 5h18v14H3z',
+    'M7 11a2 2 0 1 0 4 0a2 2 0 1 0-4 0',
+    'M6 17a3 3 0 0 1 6 0',
+    'M14.5 10h4',
+    'M14.5 14h3',
+  ],
+  // llave
+  permissions: [
+    'M2.5 15.5a5 5 0 1 0 10 0a5 5 0 1 0-10 0',
+    'M11 12l9-9',
+    'M16 7l3 3',
+    'M18.5 4.5l2 2',
+  ],
   settings: [
     'M4 6h9',
     'M17 6h3',

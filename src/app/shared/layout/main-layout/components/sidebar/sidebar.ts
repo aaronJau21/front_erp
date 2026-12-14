@@ -19,28 +19,18 @@ export class Sidebar {
   readonly collapsed = input(false);
 
   // ponytail: módulos fijos; pásalos a un servicio cuando dependan de los permisos del usuario
+  private administration: string = 'administracion';
   protected readonly sections: { title: string; items: NavItem[] }[] = [
     {
       title: 'General',
       items: [
         { label: 'Inicio', path: '/', icon: 'dashboard', exact: true },
-        { label: 'Reportes', path: '/reportes', icon: 'reports' },
       ],
     },
     {
-      title: 'Operaciones',
+      title: 'Administración',
       items: [
-        { label: 'Ventas', path: '/ventas', icon: 'sales' },
-        { label: 'Compras', path: '/compras', icon: 'purchases' },
-        { label: 'Inventario', path: '/inventario', icon: 'inventory' },
-      ],
-    },
-    {
-      title: 'Gestión',
-      items: [
-        { label: 'Clientes', path: '/clientes', icon: 'customers' },
-        { label: 'Finanzas', path: '/finanzas', icon: 'finance' },
-        { label: 'Recursos humanos', path: '/rrhh', icon: 'hr' },
+        { label: 'Roles', path: `${this.administration}/roles`, icon: 'roles' },
       ],
     },
   ];
