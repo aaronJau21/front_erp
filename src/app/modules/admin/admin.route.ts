@@ -1,20 +1,22 @@
 import { Routes } from '@angular/router';
-import { Role } from './role/role';
-import { CreateRole } from './role/pages/createRole/createRole';
 
 const adminRoutes: Routes = [
-  {
-    path: 'roles',
-    component: Role,
-  },
-  {
-    path: 'roles/crear',
-    component: CreateRole,
-  },
   {
     path: '',
     redirectTo: 'roles',
     pathMatch: 'full',
+  },
+  {
+    path: 'roles',
+    loadComponent: () => import('./role/role').then((m) => m.Role),
+  },
+  {
+    path: 'roles/crear',
+    loadComponent: () => import('./role/pages/createRole/createRole').then((m) => m.CreateRole),
+  },
+  {
+    path: 'roles/:id',
+    loadComponent: () => import('./role/pages/updateRole/updateRole').then((m) => m.UpdateRole),
   },
 ];
 

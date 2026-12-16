@@ -1,0 +1,50 @@
+<app-title title="Ver Rol" />
+
+@if (role.isLoading() || permissions.isLoading()) {
+<p role="status" class="mt-6 text-sm text-zinc-400">Cargando rol...</p>
+} @else if (role.error() || permissions.error()) {
+<p role="alert" class="mt-6 text-sm text-red-400">No se pudo cargar el rol.</p>
+} @else {
+<form novalidate
+    class="mt-6 max-w-5xl divide-y divide-zinc-800 rounded-2xl border border-zinc-800 bg-zinc-900/50 shadow-xl shadow-black/30">
+
+    <div class="p-6">
+        <label for="name" class="mb-1.5 block text-sm font-medium text-zinc-300">Nombre Role</label>
+        <input [value]="role.value()?.role?.name ?? ''" readonly type="text" id="name"
+            class="block w-full max-w-sm rounded-lg border border-zinc-700 bg-zinc-950 px-3.5 py-2.5 text-sm text-zinc-100 focus:border-indigo-400 focus:outline-2 focus:outline-offset-2 focus:outline-indigo-400">
+    </div>
+
+    <fieldset class="p-6">
+        <legend class="mb-4 float-left w-full text-sm font-medium text-zinc-300">Permisos</legend>
+
+        <div class="clear-both grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            @for (group of groups(); track group.module) {
+            <section
+                class="rounded-xl border border-zinc-800 bg-zinc-950/60 has-checked:border-indigo-500/40">
+                <h3
+                    class="flex items-center gap-2 border-b border-zinc-800 px-4 py-3 text-sm font-semibold capitalize tracking-wide text-zinc-100">
+                    <span aria-hidden="true"
+                        class="size-2 rounded-full bg-zinc-600 in-[section:has(:checked)]:bg-indigo-400"></span>
+                    {{ group.module }}
+                </h3>
+                <ul class="grid grid-cols-2 gap-2 p-3">
+                    @for (action of group.actions; track action) {
+                    @let perm = group.module + '.' + action;
+                    <li>
+                        <label
+                            class="flex select-none items-center gap-2.5 rounded-lg border border-transparent px-3 py-2 text-sm capitalize text-zinc-400 has-checked:border-indigo-500/50 has-checked:bg-indigo-500/10 has-checked:text-indigo-100">
+                            <input type="checkbox" name="permissions" [value]="perm"
+                                [checked]="rolePermissions().has(perm)" disabled
+                                class="size-4 shrink-0 accent-indigo-500">
+                            {{ action }}
+                        </label>
+                    </li>
+                    }
+                </ul>
+            </section>
+            }
+        </div>
+    </fieldset>
+
+</form>
+}

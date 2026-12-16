@@ -28,7 +28,8 @@
         <td appTd class="font-medium text-zinc-100">{{ role.name }}</td>
         <td appTd>
           <div class="flex justify-end gap-1">
-            <button type="button" [attr.aria-label]="'Editar rol ' + role.name" title="Editar"
+            <button [routerLink]="`/administracion/roles/${role.id}`" type="button"
+              [attr.aria-label]="'Editar rol ' + role.name" title="Editar"
               class="rounded-md p-1.5 text-zinc-300 transition-colors hover:bg-zinc-800 hover:text-indigo-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400">
               <app-icon name="pencil" [size]="18" />
             </button>

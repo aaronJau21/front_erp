@@ -1,12 +1,14 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { Title } from '../../../../../shared/components/title/title';
-import { HttpClient, httpResource } from '@angular/common/http';
+import { httpResource } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { IPermissionsReponse, IRolesRequest } from '../../interfaces';
 import { environment } from '../../../../../../environments/environment.development';
 import { form, minLength, required, FormField, submit } from '@angular/forms/signals';
 import { AppButton } from '../../../../../shared/directives/button/button';
+import { PermisosRolesServices } from '../../services/permisosRoles';
+import { groupPermissions } from '../../utils/groupPermissions';
 
 @Component({
   selector: 'app-create-role',
@@ -14,7 +16,7 @@ import { AppButton } from '../../../../../shared/directives/button/button';
   templateUrl: './createRole.html',
 })
 export class CreateRole {
-  private readonly http = inject(HttpClient);
+  private readonly rolesService = inject(PermisosRolesServices);
   private readonly router = inject(Router);
   private readonly modelInputs = signal<IRolesRequest>({ name: '', permissions: [] });
 
@@ -22,15 +24,7 @@ export class CreateRole {
     url: `${environment.API_URL}/administracion/permisos`,
   }));
 
-  // 'usuarios.crear' -> grupo 'usuarios'
-  groups = computed(() => {
-    const map = new Map<string, string[]>();
-    for (const p of this.permissions.value()?.permissions ?? []) {
-      const [module, action] = p.name.split('.');
-      map.set(module, [...(map.get(module) ?? []), action]);
-    }
-    return [...map].map(([module, actions]) => ({ module, actions }));
-  });
+  groups = computed(() => groupPermissions(this.permissions.value()?.permissions ?? []));
 
   public createRoleForm = form(this.modelInputs, (f) => {
     required(f.name, { message: 'El Nombre es obligatorio' });
@@ -49,9 +43,7 @@ export class CreateRole {
     e.preventDefault();
     // submit marca todo como touched y solo ejecuta la acción si el form es válido
     submit(this.createRoleForm, async () => {
-      await firstValueFrom(
-        this.http.post(`${environment.API_URL}/administracion/role`, this.modelInputs()),
-      );
+      await firstValueFrom(this.rolesService.createRole(this.modelInputs()));
       this.router.navigateByUrl('/administracion/roles');
     });
   }
