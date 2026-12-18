@@ -5,6 +5,9 @@
       name="plus" [size]="18" /></button>
 </div>
 
+<input #searchInput appInput type="search" aria-label="Buscar roles por nombre" placeholder="Buscar por nombre…"
+  class="mt-4 max-w-sm" [value]="search()" (input)="search.set(searchInput.value)" />
+
 <div class="mt-4 overflow-x-auto rounded-xl border border-zinc-800 bg-zinc-900/40 shadow-lg shadow-black/20"
   [attr.aria-busy]="roles.isLoading()">
   <table appTable>
