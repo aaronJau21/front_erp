@@ -13,4 +13,14 @@ export class PermisosRolesServices {
     const url = `${this.api}/administracion/role`;
     return this.http.post<IRoleReponse>(url, data);
   }
+
+  public update(data: IRolesRequest, id: number): Observable<IRoleReponse> {
+    const url = `${this.api}/administracion/role/${id}`;
+    return this.http.put<IRoleReponse>(url, data);
+  }
+
+  public delete(id: number): Observable<void> {
+    const url = `${this.api}/administracion/role/${id}`;
+    return this.http.delete<void>(url);
+  }
 }

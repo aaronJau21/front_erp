@@ -1,17 +1,20 @@
-<app-title title="Ver Rol" />
+<app-title [title]="`Editar Rol ${role.hasValue() ? role.value().role.name : ''}`" />
 
 @if (role.isLoading() || permissions.isLoading()) {
 <p role="status" class="mt-6 text-sm text-zinc-400">Cargando rol...</p>
 } @else if (role.error() || permissions.error()) {
 <p role="alert" class="mt-6 text-sm text-red-400">No se pudo cargar el rol.</p>
 } @else {
-<form novalidate
+<form (submit)="save($event)" novalidate
     class="mt-6 max-w-5xl divide-y divide-zinc-800 rounded-2xl border border-zinc-800 bg-zinc-900/50 shadow-xl shadow-black/30">
 
     <div class="p-6">
         <label for="name" class="mb-1.5 block text-sm font-medium text-zinc-300">Nombre Role</label>
-        <input [value]="role.value()?.role?.name ?? ''" readonly type="text" id="name"
+        <input [formField]="updateRoleForm.name" type="text" id="name" aria-describedby="name-error"
             class="block w-full max-w-sm rounded-lg border border-zinc-700 bg-zinc-950 px-3.5 py-2.5 text-sm text-zinc-100 focus:border-indigo-400 focus:outline-2 focus:outline-offset-2 focus:outline-indigo-400">
+        @if (updateRoleForm.name().touched() && updateRoleForm.name().invalid()) {
+        <p id="name-error" class="mt-1.5 text-sm text-red-400">{{ updateRoleForm.name().errors()[0].message }}</p>
+        }
     </div>
 
     <fieldset class="p-6">
@@ -19,8 +22,7 @@
 
         <div class="clear-both grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             @for (group of groups(); track group.module) {
-            <section
-                class="rounded-xl border border-zinc-800 bg-zinc-950/60 has-checked:border-indigo-500/40">
+            <section class="rounded-xl border border-zinc-800 bg-zinc-950/60 has-checked:border-indigo-500/40">
                 <h3
                     class="flex items-center gap-2 border-b border-zinc-800 px-4 py-3 text-sm font-semibold capitalize tracking-wide text-zinc-100">
                     <span aria-hidden="true"
@@ -33,9 +35,10 @@
                     <li>
                         <label
                             class="flex select-none items-center gap-2.5 rounded-lg border border-transparent px-3 py-2 text-sm capitalize text-zinc-400 has-checked:border-indigo-500/50 has-checked:bg-indigo-500/10 has-checked:text-indigo-100">
-                            <input type="checkbox" name="permissions" [value]="perm"
-                                [checked]="rolePermissions().has(perm)" disabled
-                                class="size-4 shrink-0 accent-indigo-500">
+                            <input #cb type="checkbox" name="permissions" [value]="perm"
+                                [checked]="updateRoleForm.permissions().value().includes(perm)"
+                                (change)="toggle(perm, cb.checked)"
+                                class="size-4 shrink-0 cursor-pointer accent-indigo-500">
                             {{ action }}
                         </label>
                     </li>
@@ -44,7 +47,15 @@
             </section>
             }
         </div>
+
+        @if (updateRoleForm.permissions().touched() && updateRoleForm.permissions().invalid()) {
+        <p class="mt-3 text-sm text-red-400">{{ updateRoleForm.permissions().errors()[0].message }}</p>
+        }
     </fieldset>
+
+    <div class="flex justify-end p-6">
+        <button type="submit" appButton variant="success" [disabled]="updateRoleForm().submitting()">Guardar</button>
+    </div>
 
 </form>
 }

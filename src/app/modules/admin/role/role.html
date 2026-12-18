@@ -33,7 +33,7 @@
               class="rounded-md p-1.5 text-zinc-300 transition-colors hover:bg-zinc-800 hover:text-indigo-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400">
               <app-icon name="pencil" [size]="18" />
             </button>
-            <button type="button" [attr.aria-label]="'Eliminar rol ' + role.name" title="Eliminar"
+            <button (click)="delete(role)" type="button" [attr.aria-label]="'Eliminar rol ' + role.name" title="Eliminar"
               class="rounded-md p-1.5 text-zinc-300 transition-colors hover:bg-red-500/10 hover:text-red-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-400">
               <app-icon name="trash" [size]="18" />
             </button>
@@ -51,4 +51,4 @@
   </table>
 </div>
 
-<app-pagination [(page)]="page" [total]="roles.value()?.total ?? 0" [pageSize]="pageSize" />
+<app-pagination [(page)]="page" [total]="roles.hasValue() ? roles.value().total : 0" [pageSize]="pageSize" />
