@@ -1,0 +1,107 @@
+<form (submit)="createUser($event)" novalidate>
+    <div class="grid gap-4 sm:grid-cols-2">
+        <div>
+            <label appLabel for="name">Nombre</label>
+            <input appInput [formField]="createUserForm.name" type="text" id="name" autocomplete="off"
+                placeholder="Juan"
+                [attr.aria-invalid]="hasError(createUserForm.name)" aria-describedby="name-error">
+            <app-field-error id="name-error" [field]="createUserForm.name" />
+        </div>
+
+        <div>
+            <label appLabel for="surname">Apellidos</label>
+            <input appInput [formField]="createUserForm.surname" type="text" id="surname" autocomplete="off"
+                placeholder="Pérez Rojas"
+                [attr.aria-invalid]="hasError(createUserForm.surname)" aria-describedby="surname-error">
+            <app-field-error id="surname-error" [field]="createUserForm.surname" />
+        </div>
+
+        <div>
+            <label appLabel for="type_document">Tipo de documento</label>
+            <select appSelect id="type_document" [formField]="createUserForm.type_document"
+                [attr.aria-invalid]="hasError(createUserForm.type_document)" aria-describedby="type_document-error">
+                <option value="" disabled>Seleccione</option>
+                <option value="dni">DNI</option>
+                <option value="Carnet de Extranjeria">Carnet de Extranjería</option>
+                <option value="Pasaporte">Pasaporte</option>
+            </select>
+            <app-field-error id="type_document-error" [field]="createUserForm.type_document" />
+        </div>
+
+        <div>
+            <label appLabel for="n_document">Número de documento</label>
+            <input appInput type="text" [formField]="createUserForm.n_document" id="n_document" autocomplete="off"
+                placeholder="12345678"
+                [attr.aria-invalid]="hasError(createUserForm.n_document)" aria-describedby="n_document-error">
+            <app-field-error id="n_document-error" [field]="createUserForm.n_document" />
+        </div>
+
+        <div>
+            <label appLabel for="gender">Género</label>
+            <select appSelect id="gender" [formField]="createUserForm.gender"
+                [attr.aria-invalid]="hasError(createUserForm.gender)" aria-describedby="gender-error">
+                <option value="" disabled>Seleccione</option>
+                <option value="F">Femenino</option>
+                <option value="M">Masculino</option>
+            </select>
+            <app-field-error id="gender-error" [field]="createUserForm.gender" />
+        </div>
+
+        <div>
+            <label appLabel for="phone">Teléfono</label>
+            <input appInput [formField]="createUserForm.phone" type="tel" id="phone" autocomplete="off"
+                placeholder="987654321"
+                [attr.aria-invalid]="hasError(createUserForm.phone)" aria-describedby="phone-error">
+            <app-field-error id="phone-error" [field]="createUserForm.phone" />
+        </div>
+
+        <div class="sm:col-span-2">
+            <label appLabel for="address">Dirección</label>
+            <input appInput [formField]="createUserForm.address" type="text" id="address" autocomplete="off"
+                placeholder="Av. Arequipa 123, Lima"
+                [attr.aria-invalid]="hasError(createUserForm.address)" aria-describedby="address-error">
+            <app-field-error id="address-error" [field]="createUserForm.address" />
+        </div>
+
+        <div>
+            <label appLabel for="email">Correo</label>
+            <input appInput [formField]="createUserForm.email" type="email" id="email" autocomplete="off"
+                placeholder="usuario@correo.com"
+                [attr.aria-invalid]="hasError(createUserForm.email)" aria-describedby="email-error">
+            <app-field-error id="email-error" [field]="createUserForm.email" />
+        </div>
+
+        <div>
+            <label appLabel for="password">Contraseña</label>
+            <input appInput type="password" [formField]="createUserForm.password" id="password"
+                autocomplete="new-password" placeholder="Mínimo 9 caracteres"
+                [attr.aria-invalid]="hasError(createUserForm.password)" aria-describedby="password-error">
+            <app-field-error id="password-error" [field]="createUserForm.password" />
+        </div>
+
+        <div class="sm:col-span-2">
+            <label appLabel for="role">Rol</label>
+            <select appSelect id="role" [formField]="createUserForm.role"
+                [attr.aria-invalid]="hasError(createUserForm.role)" aria-describedby="role-error">
+                <option value="" disabled>{{ roles.isLoading() ? 'Cargando…' : 'Seleccione' }}</option>
+                @if (roles.hasValue()) {
+                @for (role of roles.value().roles; track role.id) {
+                <option [value]="role.name">{{ role.name }}</option>
+                }
+                }
+            </select>
+            <app-field-error id="role-error" [field]="createUserForm.role" />
+            @if (roles.error()) {
+            <p role="alert" class="mt-1.5 text-xs text-red-400">
+                No se pudieron cargar los roles.
+                <button type="button" class="cursor-pointer underline" (click)="roles.reload()">Reintentar</button>
+            </p>
+            }
+        </div>
+    </div>
+
+    <div class="mt-6 flex justify-end gap-3 border-t border-zinc-800 pt-4">
+        <button appButton type="button" variant="secondary" (click)="closed.emit()">Cancelar</button>
+        <button appButton type="submit" [disabled]="createUserForm().submitting()">Guardar</button>
+    </div>
+</form>

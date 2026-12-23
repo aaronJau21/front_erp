@@ -18,6 +18,11 @@ const adminRoutes: Routes = [
     path: 'roles/:id',
     loadComponent: () => import('./role/pages/updateRole/updateRole').then((m) => m.UpdateRole),
   },
+  // Users
+  {
+    path: 'users',
+    loadComponent: () => import('./user/user').then((m) => m.User),
+  },
 ];
 
 export default adminRoutes;

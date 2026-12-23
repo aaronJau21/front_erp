@@ -23,14 +23,13 @@ export class Sidebar {
   protected readonly sections: { title: string; items: NavItem[] }[] = [
     {
       title: 'General',
-      items: [
-        { label: 'Inicio', path: '/', icon: 'dashboard', exact: true },
-      ],
+      items: [{ label: 'Inicio', path: '/', icon: 'dashboard', exact: true }],
     },
     {
       title: 'Administración',
       items: [
         { label: 'Roles', path: `${this.administration}/roles`, icon: 'roles' },
+        { label: 'Usuarios', path: `${this.administration}/users`, icon: 'user' },
       ],
     },
   ];

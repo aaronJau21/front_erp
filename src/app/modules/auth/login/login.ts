@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { AppInput } from '../../../shared/directives/input/input';
 import { AppLabel } from '../../../shared/directives/label/label';
 import { AppButton } from '../../../shared/directives/button/button';

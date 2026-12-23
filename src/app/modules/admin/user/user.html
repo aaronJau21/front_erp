@@ -1,0 +1,80 @@
+<div class="flex justify-between">
+    <app-title title="Usuarios" />
+
+    <button appButton type="button" variant="success" (click)="createModal.showModal()">Agregar <app-icon name="plus"
+            [size]="18" /></button>
+</div>
+
+<input #searchInput appInput type="search" aria-label="Buscar usuarios por nombre" placeholder="Buscar por nombre…"
+    class="mt-4 max-w-sm" [value]="search()" (input)="search.set(searchInput.value)" />
+
+
+<div class="container-table" [attr.aria-busy]="users.isLoading()">
+
+    <table appTable>
+        <caption class="sr-only">Lista de Usuarios</caption>
+
+        <thead appThead>
+            <tr>
+                <th appTh>Id</th>
+                <th appTh>Nombre</th>
+                <th appTh>Apellidos</th>
+                <th appTh>Email</th>
+                <th appTh>phone</th>
+                <th appTh>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @if(users.error()){
+            <tr>
+                <td appTd colspan="6" class="py-10 text-center text-red-400">No se pudieron cargar los usuarios</td>
+            </tr>
+            } @else {
+            @for (user of users.value()?.users; track user.id) {
+            <tr appTr>
+                <td appTd class="font-mono text-xs text-zinc-500 tabular-nums">#{{user.id}}</td>
+                <td appTd class="font-medium text-zinc-100">{{user.name}}</td>
+                <td appTd class="font-medium text-zinc-100"> {{user.surname ?? 'No hay dato'}} </td>
+                <td appTd class="font-medium text-zinc-100"> {{user.email}} </td>
+                <td appTd class="font-medium text-zinc-100"> {{user.phone ?? 'No hay dato'}} </td>
+                <td appTd>
+                    <div class="flex gap-x-1">
+                        <button (click)="editingId.set(user.id); updateModel.showModal()" type="button"
+                            [attr.aria-label]="'Editar usuario ' + user.name" title="Editar"
+                            class="rounded-md p-1.5 text-zinc-300 transition-colors hover:bg-zinc-800 hover:text-indigo-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400">
+                            <app-icon name="pencil" [size]="18" />
+                        </button>
+                        <button (click)="delete(user)" type="button" [attr.aria-label]="'Eliminar usuario ' + user.name" title="Eliminar"
+                            class="rounded-md p-1.5 text-zinc-300 transition-colors hover:bg-red-500/10 hover:text-red-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-400">
+                            <app-icon name="trash" [size]="18" />
+                        </button>
+                    </div>
+                </td>
+            </tr>
+            }
+            @empty {
+            <tr>
+                <td appTd colspan="6" class="py-10 text-center text-zinc-500">{{ users.isLoading() ? 'Cargando…' :
+                    'Nohay users' }}</td>
+            </tr>
+            }
+            }
+        </tbody>
+    </table>
+</div>
+
+<app-pagination [(page)]="page" [total]="users.hasValue() ? users.value().total : 0" [pageSize]="pageSize" />
+
+
+<dialog #createModal appDialog aria-labelledby="crear-usuario-titulo" closedby="any" (close)="createForm.reset()">
+    <h2 id="crear-usuario-titulo" class="mb-5 text-lg font-semibold">Crear usuario</h2>
+    <app-create-user #createForm (closed)="createModal.close()" (created)="createModal.close(); users.reload()" />
+</dialog>
+
+<dialog #updateModel appDialog aria-labelledby="update-usuario-titulo" closedby="any"
+    (close)="updateForm.reset(); editingId.set(null)">
+    <h2 id="update-usuario-titulo" class="mb-5 text-lg font-semibold">Editar usuario</h2>
+    <app-update-user #updateForm [id]="editingId()" (closed)="updateModel.close()"
+        (updated)="updateModel.close(); users.reload()" />
+</dialog>

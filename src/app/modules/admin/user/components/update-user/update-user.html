@@ -1,0 +1,108 @@
+@if (user.isLoading()) {
+<p role="status" class="text-sm text-zinc-400">Cargando usuario…</p>
+} @else if (user.error()) {
+<p role="alert" class="text-sm text-red-400">
+    No se pudo cargar el usuario.
+    <button type="button" class="cursor-pointer underline" (click)="user.reload()">Reintentar</button>
+</p>
+} @else {
+<form (submit)="updateUser($event)" novalidate>
+    <div class="grid gap-4 sm:grid-cols-2">
+        <div>
+            <label appLabel for="update-name">Nombre</label>
+            <input appInput [formField]="updateUserForm.name" type="text" id="update-name" autocomplete="off"
+                placeholder="Juan"
+                [attr.aria-invalid]="hasError(updateUserForm.name)" aria-describedby="update-name-error">
+            <app-field-error id="update-name-error" [field]="updateUserForm.name" />
+        </div>
+
+        <div>
+            <label appLabel for="update-surname">Apellidos</label>
+            <input appInput [formField]="updateUserForm.surname" type="text" id="update-surname" autocomplete="off"
+                placeholder="Pérez Rojas"
+                [attr.aria-invalid]="hasError(updateUserForm.surname)" aria-describedby="update-surname-error">
+            <app-field-error id="update-surname-error" [field]="updateUserForm.surname" />
+        </div>
+
+        <div>
+            <label appLabel for="update-type_document">Tipo de documento</label>
+            <select appSelect id="update-type_document" [formField]="updateUserForm.type_document"
+                [attr.aria-invalid]="hasError(updateUserForm.type_document)" aria-describedby="update-type_document-error">
+                <option value="" disabled>Seleccione</option>
+                <option value="dni">DNI</option>
+                <option value="Carnet de Extranjeria">Carnet de Extranjería</option>
+                <option value="Pasaporte">Pasaporte</option>
+            </select>
+            <app-field-error id="update-type_document-error" [field]="updateUserForm.type_document" />
+        </div>
+
+        <div>
+            <label appLabel for="update-n_document">Número de documento</label>
+            <input appInput type="text" [formField]="updateUserForm.n_document" id="update-n_document" autocomplete="off"
+                placeholder="12345678"
+                [attr.aria-invalid]="hasError(updateUserForm.n_document)" aria-describedby="update-n_document-error">
+            <app-field-error id="update-n_document-error" [field]="updateUserForm.n_document" />
+        </div>
+
+        <div>
+            <label appLabel for="update-gender">Género</label>
+            <select appSelect id="update-gender" [formField]="updateUserForm.gender"
+                [attr.aria-invalid]="hasError(updateUserForm.gender)" aria-describedby="update-gender-error">
+                <option value="" disabled>Seleccione</option>
+                <option value="F">Femenino</option>
+                <option value="M">Masculino</option>
+            </select>
+            <app-field-error id="update-gender-error" [field]="updateUserForm.gender" />
+        </div>
+
+        <div>
+            <label appLabel for="update-phone">Teléfono</label>
+            <input appInput [formField]="updateUserForm.phone" type="tel" id="update-phone" autocomplete="off"
+                placeholder="987654321"
+                [attr.aria-invalid]="hasError(updateUserForm.phone)" aria-describedby="update-phone-error">
+            <app-field-error id="update-phone-error" [field]="updateUserForm.phone" />
+        </div>
+
+        <div class="sm:col-span-2">
+            <label appLabel for="update-address">Dirección</label>
+            <input appInput [formField]="updateUserForm.address" type="text" id="update-address" autocomplete="off"
+                placeholder="Av. Arequipa 123, Lima"
+                [attr.aria-invalid]="hasError(updateUserForm.address)" aria-describedby="update-address-error">
+            <app-field-error id="update-address-error" [field]="updateUserForm.address" />
+        </div>
+
+        <div class="sm:col-span-2">
+            <label appLabel for="update-email">Correo</label>
+            <input appInput [formField]="updateUserForm.email" type="email" id="update-email" autocomplete="off"
+                placeholder="usuario@correo.com"
+                [attr.aria-invalid]="hasError(updateUserForm.email)" aria-describedby="update-email-error">
+            <app-field-error id="update-email-error" [field]="updateUserForm.email" />
+        </div>
+
+        <div class="sm:col-span-2">
+            <label appLabel for="update-role">Rol</label>
+            <select appSelect id="update-role" [formField]="updateUserForm.role"
+                [attr.aria-invalid]="hasError(updateUserForm.role)" aria-describedby="update-role-error">
+                <option value="" disabled>{{ roles.isLoading() ? 'Cargando…' : 'Seleccione' }}</option>
+                @if (roles.hasValue()) {
+                @for (role of roles.value().roles; track role.id) {
+                <option [value]="role.name">{{ role.name }}</option>
+                }
+                }
+            </select>
+            <app-field-error id="update-role-error" [field]="updateUserForm.role" />
+            @if (roles.error()) {
+            <p role="alert" class="mt-1.5 text-xs text-red-400">
+                No se pudieron cargar los roles.
+                <button type="button" class="cursor-pointer underline" (click)="roles.reload()">Reintentar</button>
+            </p>
+            }
+        </div>
+    </div>
+
+    <div class="mt-6 flex justify-end gap-3 border-t border-zinc-800 pt-4">
+        <button appButton type="button" variant="secondary" (click)="closed.emit()">Cancelar</button>
+        <button appButton type="submit" [disabled]="updateUserForm().submitting()">Guardar</button>
+    </div>
+</form>
+}

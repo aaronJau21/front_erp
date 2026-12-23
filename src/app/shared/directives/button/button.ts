@@ -5,6 +5,8 @@ const VARIANTS = {
     'bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 focus-visible:outline-indigo-400',
   success:
     'bg-green-700 hover:bg-green-600 active:bg-green-800 focus-visible:outline-green-400',
+  secondary:
+    'bg-zinc-800 hover:bg-zinc-700 active:bg-zinc-800 focus-visible:outline-zinc-400',
 } as const;
 
 @Directive({
