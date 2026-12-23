@@ -18,6 +18,7 @@ import { AppSelect } from '../../../../../shared/directives/select/select';
 import { AppButton } from '../../../../../shared/directives/button/button';
 import { FieldError } from '../../../../../shared/components/field-error/field-error';
 import { IResponseRole } from '../../../role/interfaces';
+import { AuthServices } from '../../../../auth/services/authservices';
 import { UserService } from '../../services/user.service';
 import { IUserShowResponse, IUserUpdateRequest } from '../../interfaces';
 
@@ -29,6 +30,7 @@ import { IUserShowResponse, IUserUpdateRequest } from '../../interfaces';
 export class UpdateUser {
   // Injects
   private readonly services = inject(UserService);
+  private readonly can = inject(AuthServices).can;
 
   // Inputs and Outputs
   id = input.required<number | null>();
@@ -41,11 +43,13 @@ export class UpdateUser {
     return id === null ? undefined : `${environment.API_URL}/administracion/users/${id}`;
   });
 
-  // El listado de roles viene paginado: se piden 100, el máximo que da el API
-  protected roles = httpResource<IResponseRole>(() => ({
-    url: `${environment.API_URL}/administracion/role`,
-    params: { per_page: 100 },
-  }));
+  // El listado de roles viene paginado: se piden 100, el máximo que da el API.
+  // Sin permiso no se piden: el modal existe en la página aunque no se pueda abrir
+  protected roles = httpResource<IResponseRole>(() =>
+    this.can('usuarios.editar')
+      ? { url: `${environment.API_URL}/administracion/role`, params: { per_page: 100 } }
+      : undefined,
+  );
 
   // Se rellena con el usuario cuando llega del API, y luego el form lo edita
   private readonly modelInputs = linkedSignal<IUserUpdateRequest>(() => {

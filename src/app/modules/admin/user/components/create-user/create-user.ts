@@ -18,6 +18,7 @@ import { AppSelect } from '../../../../../shared/directives/select/select';
 import { AppButton } from '../../../../../shared/directives/button/button';
 import { FieldError } from '../../../../../shared/components/field-error/field-error';
 import { IResponseRole } from '../../../role/interfaces';
+import { AuthServices } from '../../../../auth/services/authservices';
 import { UserService } from '../../services/user.service';
 import { IUserRequest } from '../../interfaces';
 
@@ -43,15 +44,18 @@ const EMPTY_USER: IUserRequest = {
 export class CreateUser {
   // Injects
   private readonly services = inject(UserService);
+  private readonly can = inject(AuthServices).can;
 
   // Signals
   private readonly modelInputs = signal<IUserRequest>(EMPTY_USER);
 
-  // El listado de roles viene paginado: se piden 100, el máximo que da el API
-  protected roles = httpResource<IResponseRole>(() => ({
-    url: `${environment.API_URL}/administracion/role`,
-    params: { per_page: 100 },
-  }));
+  // El listado de roles viene paginado: se piden 100, el máximo que da el API.
+  // Sin permiso no se piden: el modal existe en la página aunque no se pueda abrir
+  protected roles = httpResource<IResponseRole>(() =>
+    this.can('usuarios.crear')
+      ? { url: `${environment.API_URL}/administracion/role`, params: { per_page: 100 } }
+      : undefined,
+  );
 
   // Inputs and Outputs
   closed = output<void>();

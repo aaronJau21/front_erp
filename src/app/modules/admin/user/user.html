@@ -1,8 +1,10 @@
 <div class="flex justify-between">
     <app-title title="Usuarios" />
 
+    @if (can('usuarios.crear')) {
     <button appButton type="button" variant="success" (click)="createModal.showModal()">Agregar <app-icon name="plus"
             [size]="18" /></button>
+    }
 </div>
 
 <input #searchInput appInput type="search" aria-label="Buscar usuarios por nombre" placeholder="Buscar por nombre…"
@@ -40,15 +42,19 @@
                 <td appTd class="font-medium text-zinc-100"> {{user.phone ?? 'No hay dato'}} </td>
                 <td appTd>
                     <div class="flex gap-x-1">
+                        @if (can('usuarios.editar')) {
                         <button (click)="editingId.set(user.id); updateModel.showModal()" type="button"
                             [attr.aria-label]="'Editar usuario ' + user.name" title="Editar"
                             class="rounded-md p-1.5 text-zinc-300 transition-colors hover:bg-zinc-800 hover:text-indigo-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400">
                             <app-icon name="pencil" [size]="18" />
                         </button>
+                        }
+                        @if (can('usuarios.eliminar')) {
                         <button (click)="delete(user)" type="button" [attr.aria-label]="'Eliminar usuario ' + user.name" title="Eliminar"
                             class="rounded-md p-1.5 text-zinc-300 transition-colors hover:bg-red-500/10 hover:text-red-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-400">
                             <app-icon name="trash" [size]="18" />
                         </button>
+                        }
                     </div>
                 </td>
             </tr>

@@ -11,6 +11,7 @@ import { Pagination } from '../../../shared/components/pagination/pagination';
 import { Dialog } from '../../../shared/directives/dialog/dialog';
 import { CreateUser } from './components/create-user/create-user';
 import { UpdateUser } from './components/update-user/update-user';
+import { AuthServices } from '../../auth/services/authservices';
 import { UserService } from './services/user.service';
 import { toast } from 'ngx-sonner';
 
@@ -37,6 +38,7 @@ export class User {
 
   // Inject
   private readonly service = inject(UserService);
+  protected readonly can = inject(AuthServices).can;
 
   // Signal
   protected search = signal('');

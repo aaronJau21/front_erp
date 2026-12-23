@@ -1,5 +1,5 @@
 import { HttpClient, HttpContext } from '@angular/common/http';
-import { inject, Service } from '@angular/core';
+import { inject, Service, signal } from '@angular/core';
 import { environment } from '../../../../environments/environment.development';
 import { ILoginResponse, ILoginRequest, ILogoutResponse, IUser } from '../interfaces';
 import { finalize, map, Observable, shareReplay, tap } from 'rxjs';
@@ -10,6 +10,11 @@ export class AuthServices {
   private readonly http = inject(HttpClient);
   private readonly api = environment.API_URL;
   private refreshing$: Observable<string> | null = null;
+
+  // Permisos del usuario en sesión; los llena me(), que authGuard llama al entrar.
+  // Solo deciden qué se muestra: quien protege los datos es el API.
+  public readonly permissions = signal<string[]>([]);
+  public readonly can = (permission: string) => this.permissions().includes(permission);
 
   //  Login
   public login(data: ILoginRequest): Observable<ILoginResponse> {
@@ -35,7 +40,9 @@ export class AuthServices {
   // Me
   public me(): Observable<IUser> {
     const url = `${this.api}/auth/me`;
-    return this.http.post<IUser>(url, {});
+    return this.http
+      .post<IUser>(url, {})
+      .pipe(tap((user) => this.permissions.set(user.permissions ?? [])));
   }
 
   // Refresh: cambia el token (aunque esté vencido) por uno nuevo y lo guarda.

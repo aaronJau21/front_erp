@@ -10,6 +10,7 @@ import { RouterLink } from '@angular/router';
 import { toast } from 'ngx-sonner';
 import { AppButton } from '../../../shared/directives/button/button';
 import { AppInput } from '../../../shared/directives/input/input';
+import { AuthServices } from '../../auth/services/authservices';
 import { PermisosRolesServices } from './services/permisosRoles';
 
 @Component({
@@ -19,6 +20,7 @@ import { PermisosRolesServices } from './services/permisosRoles';
 })
 export class Role {
   private readonly services = inject(PermisosRolesServices)
+  protected readonly can = inject(AuthServices).can;
   
   search = signal('');
   // espera 300 ms sin teclear antes de pedir

@@ -19,7 +19,7 @@
 
   <!-- Módulos -->
   <nav aria-label="Módulos" class="flex-1 space-y-6 overflow-y-auto overflow-x-hidden px-3 py-5">
-    @for (section of sections; track section.title) {
+    @for (section of sections(); track section.title) {
       <div>
         <p
           class="mb-2 px-3 text-[11px] font-semibold uppercase tracking-wider text-zinc-400 max-md:hidden group-data-[collapsed=true]/sidebar:hidden"

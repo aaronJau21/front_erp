@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { AuthServices } from '../../../../auth/services/authservices';
 import { UpdateUser } from './update-user';
 
 const USER = {
@@ -17,6 +18,7 @@ const USER = {
 
 async function setup(roles?: { name: string }[]) {
   TestBed.configureTestingModule({ providers: [provideHttpClientTesting()] });
+  TestBed.inject(AuthServices).permissions.set(['usuarios.editar']);
   const http = TestBed.inject(HttpTestingController);
   const fixture = TestBed.createComponent(UpdateUser);
   fixture.componentRef.setInput('id', 4);

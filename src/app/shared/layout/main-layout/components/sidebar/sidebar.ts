@@ -1,12 +1,14 @@
-import { Component, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { AppIcon, IconName } from '../../../../components/icon/icon';
 import { AppNavLink } from '../../../../directives/nav-link/nav-link';
+import { AuthServices } from '../../../../../modules/auth/services/authservices';
 
 interface NavItem {
   label: string;
   path: string;
   icon: IconName;
   exact?: boolean;
+  permission?: string; // sin esto, lo ve cualquiera
 }
 
 @Component({
@@ -18,9 +20,10 @@ interface NavItem {
 export class Sidebar {
   readonly collapsed = input(false);
 
-  // ponytail: módulos fijos; pásalos a un servicio cuando dependan de los permisos del usuario
+  private readonly can = inject(AuthServices).can;
+
   private administration: string = 'administracion';
-  protected readonly sections: { title: string; items: NavItem[] }[] = [
+  private readonly allSections: { title: string; items: NavItem[] }[] = [
     {
       title: 'General',
       items: [{ label: 'Inicio', path: '/', icon: 'dashboard', exact: true }],
@@ -28,9 +31,16 @@ export class Sidebar {
     {
       title: 'Administración',
       items: [
-        { label: 'Roles', path: `${this.administration}/roles`, icon: 'roles' },
-        { label: 'Usuarios', path: `${this.administration}/users`, icon: 'user' },
+        { label: 'Roles', path: `${this.administration}/roles`, icon: 'roles', permission: 'roles.listar' },
+        { label: 'Usuarios', path: `${this.administration}/users`, icon: 'user', permission: 'usuarios.listar' },
       ],
     },
   ];
+
+  // Solo los módulos que el usuario puede ver; una sección vacía no se muestra
+  protected readonly sections = computed(() =>
+    this.allSections
+      .map((s) => ({ ...s, items: s.items.filter((i) => !i.permission || this.can(i.permission)) }))
+      .filter((s) => s.items.length > 0),
+  );
 }
